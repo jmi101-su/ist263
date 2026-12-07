@@ -4,35 +4,9 @@ body {
     color: #1E293B;
 }
 
-/* Lab 13 - darker link blue so it passes contrast on the light blue boxes */
+/* Lab 13 - darker link blue so it passes the WAVE contrast check */
 a {
     color: #1D4ED8;
-}
-
-/* Lab 13 - skip to content link: hidden until it gets keyboard focus */
-.skip-link {
-    position: absolute;
-    left: -9999px;
-    top: 0;
-}
-
-.skip-link:focus {
-    left: 1rem;
-    top: 1rem;
-    background-color: #1E3A8A;
-    color: #FFFFFF;
-    padding: 0.5rem 1rem;
-    z-index: 100;
-}
-
-/* Lab 13 - section headings for screen readers only */
-.visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
 }
 
 h1, h2 {
@@ -52,10 +26,6 @@ nav a {
 nav a:hover {
     background-color: #93C5FD;
     color: #1E3A8A;
-}
-
-.col2 img {
-    vertical-align: middle;
 }
 .motto {
     float: right;
