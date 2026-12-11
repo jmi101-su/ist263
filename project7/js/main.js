@@ -24,7 +24,11 @@ if (typedText && !reduceMotion) {
         typeSpeed: 45,
         backSpeed: 20,
         backDelay: 700,
-        loop: false
+        loop: false,
+        // 打完最后一句后把光标去掉
+        onComplete: function (self) {
+            self.cursor.remove();
+        }
     });
 }
 

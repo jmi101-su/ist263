@@ -102,9 +102,11 @@ nav a[aria-current="page"] {
     text-align: center;
 }
 
-/* Typed.js 自动加的闪烁光标 */
+/* Typed.js 自动加的光标：不闪烁，因为闪到透明时 WAVE 会报对比度错误 */
 .typed-cursor {
     color: #b00020;
+    animation: none !important;
+    opacity: 1 !important;
 }
 
 /* 屏幕上看不见，但读屏软件能读到 */
