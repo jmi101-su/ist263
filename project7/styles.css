@@ -1,0 +1,300 @@
+/* =========================================================
+   Better Call Jie Mi - Project Milestone 7
+   配色：黄色 + 黑色 + 红色
+   ========================================================= */
+
+/* ---------- 基础样式 ---------- */
+body {
+    margin: 0;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    color: #111111;
+    background-color: #fff8e1;
+}
+
+/* 图片不超出容器宽度 */
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ---------- 跳到正文链接 ---------- */
+/* 平时藏在屏幕外，用键盘按 Tab 时才出现 */
+.skip-link {
+    position: absolute;
+    top: 10px;
+    left: -9999px;
+    padding: 10px 15px;
+    background-color: #ffd60a;
+    color: #111111;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.skip-link:focus {
+    left: 10px;
+}
+
+/* ---------- Header + 导航 ---------- */
+header {
+    display: flex;
+    align-items: center;
+    box-sizing: border-box;
+    width: 90%;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background-color: #111111;
+    border: 3px solid #111111;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2em;
+    color: #ffd60a;
+}
+
+/* 把导航推到最右边 */
+nav {
+    margin-left: auto;
+    padding: 10px 0;
+}
+
+nav a {
+    margin-left: 15px;
+    padding: 6px 10px;
+    color: #ffd60a;
+    text-decoration: none;
+    border-radius: 4px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+nav a:hover,
+nav a:focus {
+    background-color: #ffd60a;
+    color: #111111;
+}
+
+/* 标出当前所在的页面 */
+nav a[aria-current="page"] {
+    text-decoration: underline;
+}
+
+/* ---------- 大标题区 ---------- */
+.hero h2 {
+    width: fit-content;
+    margin: 20px auto 10px;
+    font-size: 2.2em;
+}
+
+.hero p {
+    width: fit-content;
+    margin: 10px auto;
+}
+
+.hero figure {
+    width: fit-content;
+    margin: 20px auto;
+}
+
+/* 打字效果的标题：固定最小高度，文字变长变短时下面的内容不会跳动 */
+.hero .typed-heading {
+    width: auto;
+    min-height: 2.6em;
+    text-align: center;
+}
+
+/* Typed.js 自动加的闪烁光标 */
+.typed-cursor {
+    color: #b00020;
+}
+
+/* 屏幕上看不见，但读屏软件能读到 */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* 页面加载时标题文字淡入并向上滑动 */
+.hero-text {
+    animation: fade-up 0.8s ease-out;
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ---------- 通用 section ---------- */
+main section {
+    width: 90%;
+    margin: auto;
+    padding: 20px 0;
+}
+
+main section h2 {
+    width: fit-content;
+    margin: 20px auto;
+}
+
+/* ---------- 服务卡片（Flexbox） ---------- */
+.card-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.card {
+    flex: 1 1 300px;
+    box-sizing: border-box;
+    overflow: hidden;
+    background-color: #ffffff;
+    border: 2px solid #111111;
+    border-radius: 6px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* 鼠标悬停或键盘选中链接时，卡片向上浮起 */
+.card:hover,
+.card:focus-within {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.25);
+}
+
+.card img {
+    display: block;
+    width: 100%;
+    transition: transform 0.4s ease;
+}
+
+/* 图片稍微放大；.card 的 overflow: hidden 让图片不超出卡片 */
+.card:hover img,
+.card:focus-within img {
+    transform: scale(1.05);
+}
+
+.card h3 {
+    margin: 10px 15px 5px;
+    color: #b00020;
+}
+
+.card p {
+    margin: 0 15px 10px;
+}
+
+.card a {
+    display: block;
+    margin: 0 15px 15px;
+    color: #111111;
+}
+
+/* ---------- About 区 ---------- */
+#about {
+    width: 100%;
+    padding: 20px 5%;
+    box-sizing: border-box;
+    background-color: #111111;
+    color: #ffffff;
+}
+
+#about h2 {
+    color: #ffd60a;
+}
+
+/* ---------- Lore 区（CSS Grid） ---------- */
+/* auto-fit + minmax：放得下几列 250px 以上的就排几列，不需要 media query */
+.lore-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.lore-grid article {
+    padding: 5px 20px 15px;
+    background-color: #ffffff;
+    border-left: 6px solid #b00020;
+    border-radius: 4px;
+}
+
+/* 最长的两个故事在宽屏上占两列 */
+.lore-grid .wide {
+    grid-column: span 2;
+}
+
+#lore h3 {
+    color: #b00020;
+}
+
+.lore-ending {
+    max-width: 700px;
+    margin: 30px auto 0;
+    text-align: center;
+}
+
+/* ---------- Footer ---------- */
+footer {
+    padding: 15px 5%;
+    background-color: #111111;
+    color: #ffd60a;
+    font-size: 0.9em;
+}
+
+/* ---------- 手机（600px 以下） ---------- */
+@media (max-width: 600px) {
+    /* 标题在上，导航链接竖着排在下面 */
+    header {
+        display: block;
+    }
+
+    header h1 {
+        width: fit-content;
+        margin: auto;
+        font-size: 1.6em;
+    }
+
+    nav a {
+        display: block;
+        margin: 5px 0;
+        padding: 8px;
+        border: 1px solid #ffd60a;
+    }
+
+    .hero h2 {
+        font-size: 1.6em;
+    }
+
+    .card {
+        flex: 1 1 100%;
+    }
+
+    /* 只放得下一列，宽故事也恢复成一列 */
+    .lore-grid .wide {
+        grid-column: auto;
+    }
+}
+
+/* 保险：JS 没加载成功时，AOS 的内容照常显示，不会一直是透明的 */
+html:not(.aos-ready) [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* 用户设置了"减少动态效果"时，关闭所有动画 */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
